@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to right, #4e73df, #1cc88a);
+}
+
+.container{
+    width: 400px;
+    margin: 120px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1{
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.btn{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add{
+    background-color: #4e73df;
+    color: white;
+}
+
+.view{
+    background-color: #36b9cc;
+    color: white;
+}
+
+.update{
+    background-color: #f6c23e;
+    color: white;
+}
+
+.delete{
+    background-color: #e74a3b;
+    color: white;
+}
+
+.btn:hover{
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+    <a href="AddProduct.html">
+    <button class="btn add">Add Product</button>
+    </a>
+	<form action="ViewProductServlet" method="get">
+	<button class="btn view">View Product</button>
+	</form>
+    <a href="Update.html">
+    <button class="btn update">Update Product</button>
+    </a>
+   <a href="Delete.html">
+    <button class="btn delete">Delete Product</button>
+   </a> 
+   
+
+</div>
+
+</body>
+</html>

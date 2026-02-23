@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+        }
+        .container {
+            width: 350px;
+            margin: 100px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px gray;
+        }
+        h2 {
+            text-align: center;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Login</h2>
+
+    <form action="AdminValidation" method="get" onsubmit="return validateForm()">
+
+        <!-- Role Selection -->
+        <select id="role">
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+        </select>
+        <div id="roleError" class="error"></div>
+
+        <!-- Email -->
+        <input type="text" id="email" name="uname" placeholder="Enter Email">
+        <div id="emailError" class="error"></div>
+
+        <!-- Password -->
+        <input type="password" id="password" name="pwd" placeholder="Enter Password">
+        <div id="passwordError" class="error"></div>
+
+        <button type="submit">Login</button>
+
+    </form>
+</div>
+<script>
+function validateForm() {
+    let role = document.getElementById("role").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let valid = true;
+
+    // Clear previous errors
+    document.getElementById("roleError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+
+    if (role === "") {
+        document.getElementById("roleError").innerText = "Please select role";
+        valid = false;
+    }
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+        valid = false;
+    }
+    if(valid){
+        alert(role.toUpperCase() + " Login Successful (Client Side Only)");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
